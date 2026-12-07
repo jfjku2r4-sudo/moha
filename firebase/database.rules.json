@@ -1,0 +1,20 @@
+{
+  "rules": {
+    "users": {
+      "$code": {
+        ".read": true,
+        ".write": "!data.exists()",
+        ".validate": "newData.hasChildren(['code', 'name']) && newData.child('code').val() == $code"
+      }
+    },
+    "inbox": {
+      "$code": {
+        ".read": true,
+        "$msg": {
+          ".write": "!data.exists() || !newData.exists()",
+          ".validate": "newData.hasChildren(['from', 'body', 'ts']) && newData.child('body').isString() && newData.child('body').val().length < 5000"
+        }
+      }
+    }
+  }
+}
